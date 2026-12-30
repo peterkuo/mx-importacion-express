@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es-MX" data-region="MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="Calculadora de Impuestos de Importación Express México 2026 (SAT / ANAM RGCE 2026 Reglas 3.7.5, 3.7.35 y 3.7.2): tasa global 33.5% sin TLC, T-MEC 0%/17%/19%, TLCP/PAAP/TIPAT y SEPOMEX 19% — 100% sin conexión.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Importación Express México — Tasa Global RGCE 2026 (SAT/ANAM)">
+  <meta property="og:description" content="Calcula la tasa global 2026 de paquetería (33.5% sin TLC, T-MEC 0%/17%/19%, TLCP/PAAP/TIPAT US$1) y SEPOMEX (19%) con redondeo exacto CFF Art. 20.">
+  <title>Importación Express México (RGCE 2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="MX">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5v-9Z"/><path d="M12 12 3 7.5"/><path d="M12 12l9-4.5"/><path d="M12 12v9"/></svg>
+          <strong id="appTitle" data-text="appTitle">Importación Express México (RGCE 2026)</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">MX · 2026 SAT/ANAM</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Switch language to English" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Deshacer" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Rehacer" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Compartir enlace de la aplicación" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Ayuda, fuentes oficiales y configuración" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Aviso: la ventana legal RGCE 2026 requiere revisión de vigencia. Verifique las reglas vigentes en dof.gob.mx y sat.gob.mx.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">No se pudieron leer los datos guardados o son incompatibles. Se usan los valores predeterminados.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Restablecer almacenamiento</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Ocurrió un error inesperado. Restablezca los campos o recargue la página.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Restablecer</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="Secciones de la calculadora" data-aria-label="ariaMobileTabs">
+      <button id="tabBtnResult" type="button" role="tab" aria-selected="true" aria-controls="panelResult" class="tab-btn is-active" data-tab="result" data-text="tabResult">Resultado</button>
+      <button id="tabBtnInput" type="button" role="tab" aria-selected="false" aria-controls="panelInput" tabindex="-1" class="tab-btn" data-tab="input" data-text="tabInput">Datos</button>
+      <button id="tabBtnDetail" type="button" role="tab" aria-selected="false" aria-controls="panelDetail" tabindex="-1" class="tab-btn" data-tab="detail" data-text="tabDetail">Detalle</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <div class="result-col">
+        <section id="panelResult" class="card hero-card" role="tabpanel" aria-labelledby="tabBtnResult" data-panel="result" aria-live="polite">
+          <div class="hero-head">
+            <span id="heroLabelOut" class="label" data-text="heroLabel">Impuesto Global Estimado (RGCE 2026)</span>
+            <span id="statusPill" class="status-pill" data-status="warn">Mensajería · Tasa Global 33.5%</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="heroTotalOut" dir="ltr">US$45.23</output>
+            <span id="heroSubOut" class="sub-metric num" dir="ltr">33.5% sobre US$135.00 · A pagar MXN $904 · Total US$180.23</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barGoodsLabel">Mercancía</span>
+              <div class="bar-track"><span id="barGoodsFill" class="bar-fill"></span></div>
+              <strong id="barGoodsVal" class="bar-val num" dir="ltr">US$120.00</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barCvLabel">Valor Aduana</span>
+              <div class="bar-track"><span id="barCvFill" class="bar-fill is-info"></span></div>
+              <strong id="barCvVal" class="bar-val num" dir="ltr">US$135.00</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barTaxLabel">Impuesto</span>
+              <div class="bar-track"><span id="barTaxFill" class="bar-fill is-warn"></span></div>
+              <strong id="barTaxVal" class="bar-val num accent-text" dir="ltr">US$45.23</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barLandedLabel">Costo Total</span>
+              <div class="bar-track"><span id="barLandedFill" class="bar-fill is-winner"></span></div>
+              <strong id="barLandedVal" class="bar-val num" dir="ltr">US$180.23</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiTaxUsdLabel">Impuesto Global (USD)</span>
+              <strong id="taxUsdOut" class="num accent-text" dir="ltr">US$45.23</strong>
+              <small id="taxUsdSub" class="cell-sub num" dir="ltr">Tasa global 33.5%</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiTaxMxnLabel">Impuesto a Pagar (MXN · CFF 20)</span>
+              <strong id="taxMxnOut" class="num accent-text" dir="ltr">MXN $904</strong>
+              <small id="taxMxnSub" class="cell-sub num" dir="ltr">Exacto: MXN $904.50</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiLandedUsdLabel">Costo Total Estimado (USD)</span>
+              <strong id="landedUsdOut" class="num" dir="ltr">US$180.23</strong>
+              <small id="landedUsdSub" class="cell-sub num" dir="ltr">Valor Aduana + Impuesto</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiLandedMxnLabel">Costo Total Ref. (MXN)</span>
+              <strong id="landedMxnOut" class="num" dir="ltr">MXN $3,604.00</strong>
+              <small id="landedMxnSub" class="cell-sub num" dir="ltr">TC ref. 20.0000 MXN/USD</small>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copiar resumen</button>
+            <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Exportar CSV</button>
+            <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Imprimir A4</button>
+            <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Compartir</button>
+            <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Incluir escenario</button>
+          </div>
+        </section>
+
+        <section id="panelDetail" class="card detail-card" role="tabpanel" aria-labelledby="tabBtnDetail" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Desglose RGCE 2026 (Reglas 3.7.35 y 3.7.2)</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Regla activa</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowCvUsdLabel">Valor en Aduana (Art. 64–66 LA)</td>
+                <td id="rowCvUsdOut" class="num" dir="ltr">US$135.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowCvMxnLabel">Valor en Aduana Ref. (Tipo de cambio manual)</td>
+                <td id="rowCvMxnOut" class="num" dir="ltr">MXN $2,700.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowRateLabel">Tasa Global Aplicable</td>
+                <td id="rowRateOut" class="num" dir="ltr">33.5%</td>
+              </tr>
+              <tr>
+                <td data-text="rowDtaLabel">Derecho de Trámite Aduanero (DTA)</td>
+                <td id="rowDtaOut" class="num">No determinado por separado</td>
+              </tr>
+              <tr>
+                <td data-text="rowIdLabel">Identificación del destinatario</td>
+                <td id="rowIdOut" class="num">RFC, CURP o Tax ID/SSN/pasaporte</td>
+              </tr>
+              <tr>
+                <td data-text="rowRoundingLabel">Redondeo MXN (CFF Art. 20, párr. 12°)</td>
+                <td id="rowRoundingOut" class="num">Un solo redondeo → 1–50¢ baja, 51–99¢ sube</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </section>
+      </div>
+
+      <section id="panelInput" class="card input-card" role="tabpanel" aria-labelledby="tabBtnInput" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">Valor en Aduana, Canal y Origen (2026)</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Restablecer</button>
+        </div>
+        <p id="inputValidationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="preset-row" role="group" aria-label="Escenarios rápidos" data-aria-label="ariaPresets">
+          <button id="presetNonFtaBtn" type="button" class="chip-btn is-active" data-text="presetNonFta">Sin TLC · 33.5%</button>
+          <button id="presetUsmca17Btn" type="button" class="chip-btn" data-text="presetUsmca17">T-MEC · 17%</button>
+          <button id="presetUsmca19Btn" type="button" class="chip-btn" data-text="presetUsmca19">T-MEC · 19%</button>
+          <button id="presetPostal19Btn" type="button" class="chip-btn" data-text="presetPostal19">SEPOMEX · 19%</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="goodsLabel">Valor de la mercancía (USD)</span>
+            <input id="goodsValueUsdIn" type="text" inputmode="decimal" autocomplete="off" value="120.00">
+            <small class="field-hint" data-text="goodsHint">Precio pagado por los productos (USD). Debe generar Valor en Aduana &gt; US$0.00.</small>
+          </label>
+          <label class="field">
+            <span data-text="freightLabel">Flete internacional (USD)</span>
+            <input id="freightUsdIn" type="text" inputmode="decimal" autocomplete="off" value="15.00">
+            <small class="field-hint" data-text="freightHint">Sumar solo si NO está incluido en el precio de la mercancía (Arts. 65–66 LA).</small>
+          </label>
+          <label class="field">
+            <span data-text="insuranceLabel">Seguro e incrementables (USD)</span>
+            <input id="insuranceUsdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+          </label>
+          <label class="field">
+            <span data-text="fxLabel">Tipo de cambio ref. (MXN / USD)</span>
+            <input id="fxRateIn" type="text" inputmode="decimal" autocomplete="off" value="20.0000">
+            <small class="field-hint" data-text="fxHint">Referencia manual (1.0000–100.0000). El oficial aduanero sigue Banxico / DOF (CFF Art. 20).</small>
+          </label>
+          <label class="field span-2">
+            <span data-text="channelLabel">Canal de envío</span>
+            <select id="channelIn">
+              <option value="courier" data-text="channelCourierOpt">Mensajería y Paquetería (DHL, FedEx, UPS, Estafeta, J&amp;T — Pedimento T1)</option>
+              <option value="postal" data-text="channelPostalOpt">Correos de México / SEPOMEX (Vía postal — Formato D1)</option>
+            </select>
+          </label>
+          <label class="field span-2">
+            <span data-text="originLabel">Régimen de origen / envío (Solo Mensajería)</span>
+            <select id="originRegimeIn">
+              <option value="general" data-text="originGeneralOpt">General / Sin TLC y otros TLC fuera de Fracc. II (China, UE, Brasil — 33.5%)</option>
+              <option value="usmca" data-text="originUsmcaOpt">T-MEC / USMCA (EE. UU. y Canadá — ≤$50: 0%, ≤$117: 17%, &gt;$117: 19%)</option>
+              <option value="tlcp_paap_tipat" data-text="originTreaty3Opt">TLCP / PAAP / TIPAT (Japón, Chile, Perú, Colombia, Panamá — ≤$1: 0%, &gt;$1: 33.5%)</option>
+            </select>
+            <small class="field-hint" data-text="originHint">Regla 3.7.35 II/III exige envío proveniente del país parte, guía aérea/conocimiento de embarque válido y sin RRNA. Canadá aplica T-MEC con prioridad sobre TIPAT.</small>
+          </label>
+        </div>
+
+        <details class="sub-section" open>
+          <summary data-text="rrnaSectionTitle">Restricciones (RRNA / NOMs) y Alcance</summary>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="rrnaLabel">¿Mercancía sujeta a RRNA / NOMs / permisos o cuotas compensatorias?</span>
+              <select id="hasRrnaIn">
+                <option value="0" data-text="rrnaNoOpt">No — Mercancía general sin RRNA (alcohol y tabaco excluidos)</option>
+                <option value="1" data-text="rrnaYesOpt">Sí — Requiere revisión de cumplimiento RRNA / NOMs</option>
+              </select>
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpDialogTitle">
+    <div class="dialog-head">
+      <strong id="helpDialogTitle" data-text="helpTitle">Ayuda, Fuentes Oficiales y Almacenamiento Local</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">Cerrar</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">Guardar datos en este navegador</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Borrar datos guardados</button>
+      </div>
+      <h3 data-text="sourcesTitle">Fuentes Oficiales Primarias de México (2026)</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">Actualizaciones y Copia Sin Conexión</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">Buscar actualización</button>
+      <p data-text="browserUpdates">Esta aplicación guarda actualizaciones automáticamente para uso sin conexión.</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="mx-importacion-express-offline.html" data-text="offlineLink">Descargar HTML sin conexión</a>
+      <p data-text="downloadHelp">Archivo único sin conexión con CSP SHA-256 (sin internet).</p>
+      <details id="versions" class="versions-box">
+        <summary data-text="pastVersionsSummary">Versiones anteriores</summary>
+        <p id="versionNotice" hidden></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/" hidden>All versions</a>
+      </details>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=mx-importacion-express" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Deshacer</button>
+  </div>
+</body>
+</html>

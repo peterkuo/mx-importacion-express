@@ -1,0 +1,54 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "MX-RGCE-USD-AMOUNT: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)",
+      "regional": true
+    },
+    "goodsValueField": {
+      "kind": "field",
+      "basis": "Goods value 0.00..5,000,000.00 USD (customs value = goods + freight + insurance)",
+      "regional": true
+    },
+    "freightField": {
+      "kind": "field",
+      "basis": "International freight 0.00..500,000.00 USD (additive only if not already in goods price, LA Arts. 65-66)",
+      "regional": true
+    },
+    "insuranceField": {
+      "kind": "field",
+      "basis": "Insurance & incrementables 0.00..500,000.00 USD",
+      "regional": true
+    },
+    "fxRateField": {
+      "kind": "field",
+      "basis": "Manual reference FX rate 1.0000..100.0000 MXN/USD (4 decimals)",
+      "regional": true
+    },
+    "courierCeiling2500Boundary": {
+      "kind": "boundary",
+      "basis": "RGCE 2026 Regla 3.7.5 courier simplified ceiling US$2,500.00 (goods + 15.00 freight)",
+      "regional": true
+    }
+  }
+}

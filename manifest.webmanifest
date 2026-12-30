@@ -1,0 +1,13 @@
+{
+  "name": "Importación Express México (RGCE 2026)",
+  "short_name": "MX Import 2026",
+  "description": "Calculadora de Tasa Global RGCE 2026 (SAT/ANAM) para mensajería y SEPOMEX — 100% sin conexión.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

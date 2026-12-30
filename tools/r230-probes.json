@@ -1,0 +1,86 @@
+{
+  "amount": {
+    "digits": 2,
+    "decimal": ".",
+    "group": ",",
+    "allowGrouping": false,
+    "allowSpaceGrouping": false,
+    "signed": false,
+    "empty": null,
+    "zero": 0,
+    "grouped": ["1,200.00", null],
+    "min": "0",
+    "max": "500000000",
+    "extra": [
+      ["50.00", 5000],
+      ["117.00", 11700],
+      ["2500.00", 250000],
+      ["-1.00", null],
+      ["12.345", null]
+    ],
+    "basis": "MX-RGCE-USD-AMOUNT: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+  },
+  "fields": {
+    "goodsValueField": {
+      "field": "goodsValueUsd",
+      "outputId": "globalTaxUsdCents",
+      "evaluationDate": "2026-06-15",
+      "valid": ["120.00", 4523],
+      "cases": [
+        ["", null],
+        ["-1.00", null],
+        ["5000000.01", null],
+        ["1,200.00", null]
+      ],
+      "basis": "Goods value 0.00..5,000,000.00 USD (customs value = goods + freight + insurance)"
+    },
+    "freightField": {
+      "field": "freightUsd",
+      "outputId": "customsValueUsdCents",
+      "evaluationDate": "2026-06-15",
+      "valid": ["15.00", 13500],
+      "cases": [
+        ["", null],
+        ["-1.00", null],
+        ["500000.01", null]
+      ],
+      "basis": "International freight 0.00..500,000.00 USD (additive only if not already in goods price, LA Arts. 65-66)"
+    },
+    "insuranceField": {
+      "field": "insuranceUsd",
+      "outputId": "customsValueUsdCents",
+      "evaluationDate": "2026-06-15",
+      "valid": ["5.00", 14000],
+      "cases": [
+        ["", null],
+        ["-0.50", null],
+        ["500000.01", null]
+      ],
+      "basis": "Insurance & incrementables 0.00..500,000.00 USD"
+    },
+    "fxRateField": {
+      "field": "fxRateMxnPerUsd",
+      "outputId": "payableTaxMxnPesos",
+      "evaluationDate": "2026-06-15",
+      "valid": ["20.0000", 904],
+      "cases": [
+        ["", null],
+        ["0.9999", null],
+        ["100.0001", null],
+        ["20.12345", null]
+      ],
+      "basis": "Manual reference FX rate 1.0000..100.0000 MXN/USD (4 decimals)"
+    }
+  },
+  "boundaries": {
+    "courierCeiling2500Boundary": {
+      "field": "goodsValueUsd",
+      "outputId": "globalTaxUsdCents",
+      "evaluationDate": "2026-06-15",
+      "before": ["2484.99", 83750],
+      "at": ["2485.00", 83750],
+      "after": ["2485.01", 0],
+      "basis": "RGCE 2026 Regla 3.7.5 courier simplified ceiling US$2,500.00 (goods + 15.00 freight)"
+    }
+  }
+}

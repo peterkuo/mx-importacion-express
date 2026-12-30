@@ -1,0 +1,1442 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "mx-importacion-express",
+  "cases": [
+    {
+      "id": "mx-01-general-10-usd-335",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "8.00",
+        "freightUsd": "2.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 1000,
+        "customsValueMxnCents": 20000,
+        "isZeroCustomsValue": false,
+        "isRrnaReview": false,
+        "isOverLimit": false,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 335,
+        "totalLandedUsdCents": 1335,
+        "rawTaxMxnCents": 6700,
+        "payableTaxMxnPesos": 67,
+        "totalLandedMxnCents": 26700,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 1000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 335 cents",
+        "Step 3: Single-round USD*FX*rate -> 6700 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 67"
+      ]
+    },
+    {
+      "id": "mx-02-general-50-usd-no-deminimis",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "45.00",
+        "freightUsd": "5.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 5000,
+        "customsValueMxnCents": 100000,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 1675,
+        "totalLandedUsdCents": 6675,
+        "rawTaxMxnCents": 33500,
+        "payableTaxMxnPesos": 335,
+        "totalLandedMxnCents": 133500,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 5000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 1675 cents",
+        "Step 3: Single-round USD*FX*rate -> 33500 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 335"
+      ]
+    },
+    {
+      "id": "mx-03-general-200-usd-with-ins",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "180.00",
+        "freightUsd": "15.00",
+        "insuranceUsd": "5.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 20000,
+        "customsValueMxnCents": 400000,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 6700,
+        "totalLandedUsdCents": 26700,
+        "rawTaxMxnCents": 134000,
+        "payableTaxMxnPesos": 1340,
+        "totalLandedMxnCents": 534000,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 20000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 6700 cents",
+        "Step 3: Single-round USD*FX*rate -> 134000 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 1340"
+      ]
+    },
+    {
+      "id": "mx-04-eu-germany-1-usd-general-335",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "1.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 100,
+        "customsValueMxnCents": 2000,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 34,
+        "totalLandedUsdCents": 134,
+        "rawTaxMxnCents": 670,
+        "payableTaxMxnPesos": 7,
+        "totalLandedMxnCents": 2700,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 100 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 34 cents",
+        "Step 3: Single-round USD*FX*rate -> 670 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 7"
+      ]
+    },
+    {
+      "id": "mx-05-tipat-japan-1-usd-exempt",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "1.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "tlcp_paap_tipat",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 100,
+        "customsValueMxnCents": 2000,
+        "simplifiedEligible": true,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 100,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 2000,
+        "dtaAdvisoryFixedPedimentoMxn": 462
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 100 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-06-tipat-japan-1-01-falls-335",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "1.01",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "tlcp_paap_tipat",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 101,
+        "customsValueMxnCents": 2020,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 34,
+        "totalLandedUsdCents": 135,
+        "rawTaxMxnCents": 677,
+        "payableTaxMxnPesos": 7,
+        "totalLandedMxnCents": 2720,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 101 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 34 cents",
+        "Step 3: Single-round USD*FX*rate -> 677 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 7"
+      ]
+    },
+    {
+      "id": "mx-07-usmca-canada-1-01-priority-exempt",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "1.01",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 101,
+        "customsValueMxnCents": 2020,
+        "simplifiedEligible": true,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 101,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 2020,
+        "dtaAdvisoryFixedPedimentoMxn": 462
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 101 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-08-usmca-50-00-exempt-boundary",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "42.00",
+        "freightUsd": "8.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 5000,
+        "customsValueMxnCents": 100000,
+        "simplifiedEligible": true,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 5000,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 100000,
+        "dtaAdvisoryFixedPedimentoMxn": 462
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 5000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-09-usmca-50-01-cliff-17",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "42.01",
+        "freightUsd": "8.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 5001,
+        "customsValueMxnCents": 100020,
+        "simplifiedEligible": true,
+        "globalRateBps": 1700,
+        "globalTaxUsdCents": 850,
+        "totalLandedUsdCents": 5851,
+        "rawTaxMxnCents": 17003,
+        "payableTaxMxnPesos": 170,
+        "totalLandedMxnCents": 117020,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 5001 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1700 bps, taxUsd 850 cents",
+        "Step 3: Single-round USD*FX*rate -> 17003 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 170"
+      ]
+    },
+    {
+      "id": "mx-10-usmca-117-00-upper-17",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "105.00",
+        "freightUsd": "12.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 11700,
+        "customsValueMxnCents": 234000,
+        "simplifiedEligible": true,
+        "globalRateBps": 1700,
+        "globalTaxUsdCents": 1989,
+        "totalLandedUsdCents": 13689,
+        "rawTaxMxnCents": 39780,
+        "payableTaxMxnPesos": 398,
+        "totalLandedMxnCents": 273800,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 11700 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1700 bps, taxUsd 1989 cents",
+        "Step 3: Single-round USD*FX*rate -> 39780 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 398"
+      ]
+    },
+    {
+      "id": "mx-11-usmca-117-01-cliff-19",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "105.01",
+        "freightUsd": "12.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 11701,
+        "customsValueMxnCents": 234020,
+        "simplifiedEligible": true,
+        "globalRateBps": 1900,
+        "globalTaxUsdCents": 2223,
+        "totalLandedUsdCents": 13924,
+        "rawTaxMxnCents": 44464,
+        "payableTaxMxnPesos": 445,
+        "totalLandedMxnCents": 278520,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 11701 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1900 bps, taxUsd 2223 cents",
+        "Step 3: Single-round USD*FX*rate -> 44464 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 445"
+      ]
+    },
+    {
+      "id": "mx-12-usmca-2500-00-ceiling-19",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "2350.00",
+        "freightUsd": "120.00",
+        "insuranceUsd": "30.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 250000,
+        "customsValueMxnCents": 5000000,
+        "simplifiedEligible": true,
+        "globalRateBps": 1900,
+        "globalTaxUsdCents": 47500,
+        "totalLandedUsdCents": 297500,
+        "rawTaxMxnCents": 950000,
+        "payableTaxMxnPesos": 9500,
+        "totalLandedMxnCents": 5950000,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 250000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1900 bps, taxUsd 47500 cents",
+        "Step 3: Single-round USD*FX*rate -> 950000 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 9500"
+      ]
+    },
+    {
+      "id": "mx-13-general-2500-00-ceiling-335",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "2500.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 250000,
+        "customsValueMxnCents": 5000000,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 83750,
+        "totalLandedUsdCents": 333750,
+        "rawTaxMxnCents": 1675000,
+        "payableTaxMxnPesos": 16750,
+        "totalLandedMxnCents": 6675000,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 250000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 83750 cents",
+        "Step 3: Single-round USD*FX*rate -> 1675000 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 16750"
+      ]
+    },
+    {
+      "id": "mx-14-courier-2500-01-over-limit",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "2500.01",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 250001,
+        "customsValueMxnCents": 5000020,
+        "isZeroCustomsValue": false,
+        "isRrnaReview": false,
+        "isOverLimit": true,
+        "simplifiedEligible": false,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 0,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 0,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 250001 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-15-postal-50-00-exempt-dta-confirmed",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "45.00",
+        "freightUsd": "5.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "postal",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 5000,
+        "customsValueMxnCents": 100000,
+        "simplifiedEligible": true,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 5000,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 100000,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 5000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-16-postal-50-01-cliff-19",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "45.01",
+        "freightUsd": "5.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "postal",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 5001,
+        "customsValueMxnCents": 100020,
+        "simplifiedEligible": true,
+        "globalRateBps": 1900,
+        "globalTaxUsdCents": 950,
+        "totalLandedUsdCents": 5951,
+        "rawTaxMxnCents": 19004,
+        "payableTaxMxnPesos": 190,
+        "totalLandedMxnCents": 119020,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 5001 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1900 bps, taxUsd 950 cents",
+        "Step 3: Single-round USD*FX*rate -> 19004 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 190"
+      ]
+    },
+    {
+      "id": "mx-17-postal-100-00-global-19",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "85.00",
+        "freightUsd": "15.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "postal",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 10000,
+        "customsValueMxnCents": 200000,
+        "simplifiedEligible": true,
+        "globalRateBps": 1900,
+        "globalTaxUsdCents": 1900,
+        "totalLandedUsdCents": 11900,
+        "rawTaxMxnCents": 38000,
+        "payableTaxMxnPesos": 380,
+        "totalLandedMxnCents": 238000,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 10000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1900 bps, taxUsd 1900 cents",
+        "Step 3: Single-round USD*FX*rate -> 38000 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 380"
+      ]
+    },
+    {
+      "id": "mx-18-postal-1000-00-ceiling-19",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "920.00",
+        "freightUsd": "80.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "postal",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 100000,
+        "customsValueMxnCents": 2000000,
+        "simplifiedEligible": true,
+        "globalRateBps": 1900,
+        "globalTaxUsdCents": 19000,
+        "totalLandedUsdCents": 119000,
+        "rawTaxMxnCents": 380000,
+        "payableTaxMxnPesos": 3800,
+        "totalLandedMxnCents": 2380000,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 100000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1900 bps, taxUsd 19000 cents",
+        "Step 3: Single-round USD*FX*rate -> 380000 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 3800"
+      ]
+    },
+    {
+      "id": "mx-19-postal-1000-01-over-limit",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "1000.01",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "postal",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 100001,
+        "customsValueMxnCents": 2000020,
+        "isZeroCustomsValue": false,
+        "isRrnaReview": false,
+        "isOverLimit": true,
+        "simplifiedEligible": false,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 0,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 0,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 100001 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-20-zero-cv-courier-invalid",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "0.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 0,
+        "customsValueMxnCents": 0,
+        "isZeroCustomsValue": true,
+        "isRrnaReview": false,
+        "isOverLimit": false,
+        "simplifiedEligible": false,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 0,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 0,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 0 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-21-zero-cv-postal-invalid",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "0.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "postal",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 0,
+        "customsValueMxnCents": 0,
+        "isZeroCustomsValue": true,
+        "isRrnaReview": false,
+        "isOverLimit": false,
+        "simplifiedEligible": false,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 0,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 0,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 0 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-22-rrna-courier-review-required",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "100.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "1"
+      },
+      "expected": {
+        "customsValueUsdCents": 10000,
+        "customsValueMxnCents": 200000,
+        "isZeroCustomsValue": false,
+        "isRrnaReview": true,
+        "isOverLimit": false,
+        "simplifiedEligible": false,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 0,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 0,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 10000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-23-rrna-postal-review-required",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "100.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "postal",
+        "originRegime": "general",
+        "hasRrna": "1"
+      },
+      "expected": {
+        "customsValueUsdCents": 10000,
+        "customsValueMxnCents": 200000,
+        "isZeroCustomsValue": false,
+        "isRrnaReview": true,
+        "isOverLimit": false,
+        "simplifiedEligible": false,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 0,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 0,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 10000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-24-cff20-exact-50-centavos-down",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "5.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 500,
+        "customsValueMxnCents": 10000,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 168,
+        "totalLandedUsdCents": 668,
+        "rawTaxMxnCents": 3350,
+        "payableTaxMxnPesos": 33,
+        "totalLandedMxnCents": 13300,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 500 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 168 cents",
+        "Step 3: Single-round USD*FX*rate -> 3350 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 33"
+      ]
+    },
+    {
+      "id": "mx-25-cff20-51-centavos-up",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "5.00",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0060",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 500,
+        "customsValueMxnCents": 10003,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 168,
+        "totalLandedUsdCents": 668,
+        "rawTaxMxnCents": 3351,
+        "payableTaxMxnPesos": 34,
+        "totalLandedMxnCents": 13403,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 500 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 168 cents",
+        "Step 3: Single-round USD*FX*rate -> 3351 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 34"
+      ]
+    },
+    {
+      "id": "mx-26-single-round-non-int-fx-33-33",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "33.33",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "19.8765",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 3333,
+        "customsValueMxnCents": 66248,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 1117,
+        "totalLandedUsdCents": 4450,
+        "rawTaxMxnCents": 22193,
+        "payableTaxMxnPesos": 222,
+        "totalLandedMxnCents": 88448,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 3333 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 1117 cents",
+        "Step 3: Single-round USD*FX*rate -> 22193 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 222"
+      ]
+    },
+    {
+      "id": "mx-27-usmca-0-01-min-positive",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "0.01",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 1,
+        "customsValueMxnCents": 20,
+        "simplifiedEligible": true,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 1,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 20,
+        "dtaAdvisoryFixedPedimentoMxn": 462
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 1 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-28-general-0-01-min-positive",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "0.01",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 1,
+        "customsValueMxnCents": 20,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 1,
+        "rawTaxMxnCents": 7,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 20,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 1 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 7 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-29-treaty3-0-99-exempt",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "0.99",
+        "freightUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "tlcp_paap_tipat",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 99,
+        "customsValueMxnCents": 1980,
+        "simplifiedEligible": true,
+        "globalRateBps": 0,
+        "globalTaxUsdCents": 0,
+        "totalLandedUsdCents": 99,
+        "rawTaxMxnCents": 0,
+        "payableTaxMxnPesos": 0,
+        "totalLandedMxnCents": 1980,
+        "dtaAdvisoryFixedPedimentoMxn": 462
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 99 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 0 bps, taxUsd 0 cents",
+        "Step 3: Single-round USD*FX*rate -> 0 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 0"
+      ]
+    },
+    {
+      "id": "mx-30-default-preset-135-general",
+      "kind": "statutory-scenario",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-06-15",
+      "input": {
+        "goodsValueUsd": "120.00",
+        "freightUsd": "15.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "general",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 13500,
+        "customsValueMxnCents": 270000,
+        "simplifiedEligible": true,
+        "globalRateBps": 3350,
+        "globalTaxUsdCents": 4523,
+        "totalLandedUsdCents": 18023,
+        "rawTaxMxnCents": 90450,
+        "payableTaxMxnPesos": 904,
+        "totalLandedMxnCents": 360400,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 13500 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 3350 bps, taxUsd 4523 cents",
+        "Step 3: Single-round USD*FX*rate -> 90450 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 904"
+      ]
+    },
+    {
+      "id": "mx-31-jan1-2026-window-start",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-01-01",
+      "input": {
+        "goodsValueUsd": "75.00",
+        "freightUsd": "10.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 8500,
+        "customsValueMxnCents": 170000,
+        "simplifiedEligible": true,
+        "globalRateBps": 1700,
+        "globalTaxUsdCents": 1445,
+        "totalLandedUsdCents": 9945,
+        "rawTaxMxnCents": 28900,
+        "payableTaxMxnPesos": 289,
+        "totalLandedMxnCents": 198900,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 8500 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1700 bps, taxUsd 1445 cents",
+        "Step 3: Single-round USD*FX*rate -> 28900 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 289"
+      ]
+    },
+    {
+      "id": "mx-32-dec31-2026-window-end",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "mx-rgce-2026-courier-postal",
+      "evaluationDate": "2026-12-31",
+      "input": {
+        "goodsValueUsd": "180.00",
+        "freightUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "fxRateMxnPerUsd": "20.0000",
+        "channel": "courier",
+        "originRegime": "usmca",
+        "hasRrna": "0"
+      },
+      "expected": {
+        "customsValueUsdCents": 20000,
+        "customsValueMxnCents": 400000,
+        "simplifiedEligible": true,
+        "globalRateBps": 1900,
+        "globalTaxUsdCents": 3800,
+        "totalLandedUsdCents": 23800,
+        "rawTaxMxnCents": 76000,
+        "payableTaxMxnPesos": 760,
+        "totalLandedMxnCents": 476000,
+        "dtaAdvisoryFixedPedimentoMxn": 0
+      },
+      "sourceRefs": [
+        "RGCE 2026 DOF 2025-12-27 codigo=5777199 (Reglas 3.7.2, 3.7.5, 3.7.35)",
+        "Ley Aduanera Arts. 64-66",
+        "LFD Art. 49 IV & RMF 2026 Anexo 4",
+        "CFF Art. 20 parrafo decimosegundo"
+      ],
+      "derivation": [
+        "Step 1: Customs Value = goods + freight + insurance (LA Arts. 64-66) = 20000 USD cents",
+        "Step 2: Apply RGCE 2026 Regla 3.7.35/3.7.2 tier -> rate 1900 bps, taxUsd 3800 cents",
+        "Step 3: Single-round USD*FX*rate -> 76000 MXN centavos -> CFF Art. 20 half-down at .50 -> MXN 760"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "min": "0",
+      "max": "500000000",
+      "extra": [
+        [
+          "50.00",
+          5000
+        ],
+        [
+          "117.00",
+          11700
+        ],
+        [
+          "2500.00",
+          250000
+        ],
+        [
+          "-1.00",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "MX-RGCE-USD-AMOUNT: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+    },
+    "fields": {
+      "goodsValueField": {
+        "field": "goodsValueUsd",
+        "outputId": "globalTaxUsdCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "120.00",
+          4523
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "5000000.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ]
+        ],
+        "basis": "Goods value 0.00..5,000,000.00 USD (customs value = goods + freight + insurance)"
+      },
+      "freightField": {
+        "field": "freightUsd",
+        "outputId": "customsValueUsdCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "15.00",
+          13500
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "International freight 0.00..500,000.00 USD (additive only if not already in goods price, LA Arts. 65-66)"
+      },
+      "insuranceField": {
+        "field": "insuranceUsd",
+        "outputId": "customsValueUsdCents",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "5.00",
+          14000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0.50",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ]
+        ],
+        "basis": "Insurance & incrementables 0.00..500,000.00 USD"
+      },
+      "fxRateField": {
+        "field": "fxRateMxnPerUsd",
+        "outputId": "payableTaxMxnPesos",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "20.0000",
+          904
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.9999",
+            null
+          ],
+          [
+            "100.0001",
+            null
+          ],
+          [
+            "20.12345",
+            null
+          ]
+        ],
+        "basis": "Manual reference FX rate 1.0000..100.0000 MXN/USD (4 decimals)"
+      }
+    },
+    "boundaries": {
+      "courierCeiling2500Boundary": {
+        "field": "goodsValueUsd",
+        "outputId": "globalTaxUsdCents",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "2484.99",
+          83750
+        ],
+        "at": [
+          "2485.00",
+          83750
+        ],
+        "after": [
+          "2485.01",
+          0
+        ],
+        "basis": "RGCE 2026 Regla 3.7.5 courier simplified ceiling US$2,500.00 (goods + 15.00 freight)"
+      }
+    }
+  }
+}
