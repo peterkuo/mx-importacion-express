@@ -10,7 +10,7 @@
   <meta property="og:title" content="Importación Express México — Tasa Global RGCE 2026 (SAT/ANAM)">
   <meta property="og:description" content="Calcula la tasa global 2026 de paquetería (33.5% sin TLC, T-MEC 0%/17%/19%, TLCP/PAAP/TIPAT US$1) y SEPOMEX (19%) con redondeo exacto CFF Art. 20.">
   <title>Importación Express México (RGCE 2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-o2NMxBIg5ioXmmvQD1oz4L2sjDdulDX1QBJ/CwfXnVE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-S5Xx1Y2cHot85+66TyFfL7HG1eSGHb1jAjvZzewt1xo=' 'sha256-UuFrk/3iJhOZKw0ks4fDdnhx3rJQ6cWOVLIWtqhdYcg=' 'sha256-kMikGjr/NIPYNaqu8nzwspw25+sCPHcyk2OqAn3Mit4='; style-src 'sha256-4w8oJqRNR0WxDfI+XODFipD6Qt1ih4nAROp/Wd8PuGU='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-NxFIZ8iStAaDb848bueoE8BJAz18acwd7DUQSuWgcZA=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-S5Xx1Y2cHot85+66TyFfL7HG1eSGHb1jAjvZzewt1xo=' 'sha256-UuFrk/3iJhOZKw0ks4fDdnhx3rJQ6cWOVLIWtqhdYcg=' 'sha256-x3KOtrTrQ95wGdHWiAcPdFHVas54s9Li8sE3Q2xyN54='; style-src 'sha256-4w8oJqRNR0WxDfI+XODFipD6Qt1ih4nAROp/Wd8PuGU='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -879,6 +879,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">Fuentes Oficiales Primarias de México (2026)</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -915,7 +916,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Deshacer</button>
   </div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1049,7 +1050,8 @@ const messages = {
     toastQuotaFail: 'Sin espacio disponible en el navegador.',
     toastClearFailed: 'No se pudo borrar el almacenamiento local.',
     undoBtn: 'Deshacer',
-    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán."
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    shareApp: "Compartir esta app"
   },
   en: {
     appTitle: 'Mexico Express Import Tax (RGCE 2026)',
@@ -1178,7 +1180,8 @@ const messages = {
     toastQuotaFail: 'Browser storage quota exceeded.',
     toastClearFailed: 'Could not clear browser storage.',
     undoBtn: 'Undo',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -9907,6 +9910,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
