@@ -10,7 +10,7 @@
   <meta property="og:title" content="Importación Express México — Tasa Global RGCE 2026 (SAT/ANAM)">
   <meta property="og:description" content="Calcula la tasa global 2026 de paquetería (33.5% sin TLC, T-MEC 0%/17%/19%, TLCP/PAAP/TIPAT US$1) y SEPOMEX (19%) con redondeo exacto CFF Art. 20.">
   <title>Importación Express México (RGCE 2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-o2NMxBIg5ioXmmvQD1oz4L2sjDdulDX1QBJ/CwfXnVE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-S5Xx1Y2cHot85+66TyFfL7HG1eSGHb1jAjvZzewt1xo=' 'sha256-UuFrk/3iJhOZKw0ks4fDdnhx3rJQ6cWOVLIWtqhdYcg=' 'sha256-kMikGjr/NIPYNaqu8nzwspw25+sCPHcyk2OqAn3Mit4='; style-src 'sha256-UmEVd+bm47fOG5dI1V/4AdaONghj/euxlP2bb1M4JY0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-o2NMxBIg5ioXmmvQD1oz4L2sjDdulDX1QBJ/CwfXnVE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-S5Xx1Y2cHot85+66TyFfL7HG1eSGHb1jAjvZzewt1xo=' 'sha256-UuFrk/3iJhOZKw0ks4fDdnhx3rJQ6cWOVLIWtqhdYcg=' 'sha256-kMikGjr/NIPYNaqu8nzwspw25+sCPHcyk2OqAn3Mit4='; style-src 'sha256-4w8oJqRNR0WxDfI+XODFipD6Qt1ih4nAROp/Wd8PuGU='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -617,6 +617,27 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   .field.span-2 { grid-column: span 1; }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   body { padding: 0; background: #fff; }
   main { width: 100%; max-width: none; }
@@ -894,7 +915,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Deshacer</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
