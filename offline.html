@@ -10,7 +10,7 @@
   <meta property="og:title" content="Importación Express México — Tasa Global RGCE 2026 (SAT/ANAM)">
   <meta property="og:description" content="Calcula la tasa global 2026 de paquetería (33.5% sin TLC, T-MEC 0%/17%/19%, TLCP/PAAP/TIPAT US$1) y SEPOMEX (19%) con redondeo exacto CFF Art. 20.">
   <title>Importación Express México (RGCE 2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Yh7KFCRuR/r3s2iHEBYLh+rMrixnOxNyskItk1yRPDE=' 'sha256-F2RNiHgP1TkxRszSaJRWiD+7n6GS9pXXP/6JE8W7gbY=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-S5Xx1Y2cHot85+66TyFfL7HG1eSGHb1jAjvZzewt1xo=' 'sha256-UuFrk/3iJhOZKw0ks4fDdnhx3rJQ6cWOVLIWtqhdYcg=' 'sha256-kMikGjr/NIPYNaqu8nzwspw25+sCPHcyk2OqAn3Mit4='; style-src 'sha256-UmEVd+bm47fOG5dI1V/4AdaONghj/euxlP2bb1M4JY0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VO2MZM55yTqYH2Tlr+QYtSkuEhAGN0QuYmzbV5qGERU=' 'sha256-o2NMxBIg5ioXmmvQD1oz4L2sjDdulDX1QBJ/CwfXnVE=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-S5Xx1Y2cHot85+66TyFfL7HG1eSGHb1jAjvZzewt1xo=' 'sha256-UuFrk/3iJhOZKw0ks4fDdnhx3rJQ6cWOVLIWtqhdYcg=' 'sha256-kMikGjr/NIPYNaqu8nzwspw25+sCPHcyk2OqAn3Mit4='; style-src 'sha256-UmEVd+bm47fOG5dI1V/4AdaONghj/euxlP2bb1M4JY0='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -858,6 +858,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">Fuentes Oficiales Primarias de México (2026)</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
         <span>·</span>
@@ -893,7 +894,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">Deshacer</button>
   </div>
 <script>
-const RELEASE = 'v001';
+const RELEASE = 'v002';
 </script>
 <script>
 'use strict';
@@ -1026,7 +1027,8 @@ const messages = {
     toastSaveFailed: 'No se pudo guardar en el navegador.',
     toastQuotaFail: 'Sin espacio disponible en el navegador.',
     toastClearFailed: 'No se pudo borrar el almacenamiento local.',
-    undoBtn: 'Deshacer'
+    undoBtn: 'Deshacer',
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán."
   },
   en: {
     appTitle: 'Mexico Express Import Tax (RGCE 2026)',
@@ -1154,7 +1156,8 @@ const messages = {
     toastSaveFailed: 'Could not save to browser storage.',
     toastQuotaFail: 'Browser storage quota exceeded.',
     toastClearFailed: 'Could not clear browser storage.',
-    undoBtn: 'Undo'
+    undoBtn: 'Undo',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 

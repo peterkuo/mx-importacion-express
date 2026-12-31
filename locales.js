@@ -128,7 +128,8 @@ const messages = {
     toastSaveFailed: 'No se pudo guardar en el navegador.',
     toastQuotaFail: 'Sin espacio disponible en el navegador.',
     toastClearFailed: 'No se pudo borrar el almacenamiento local.',
-    undoBtn: 'Deshacer'
+    undoBtn: 'Deshacer',
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán."
   },
   en: {
     appTitle: 'Mexico Express Import Tax (RGCE 2026)',
@@ -256,7 +257,8 @@ const messages = {
     toastSaveFailed: 'Could not save to browser storage.',
     toastQuotaFail: 'Browser storage quota exceeded.',
     toastClearFailed: 'Could not clear browser storage.',
-    undoBtn: 'Undo'
+    undoBtn: 'Undo',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
